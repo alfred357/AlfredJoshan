@@ -1,4 +1,4 @@
-import cvAssetUrl from '../assets/images/ALFRED_JOSHAN_RICHARD_FlowCV_Resume_2026-10-07.pdf';
+import cvAssetUrl from '../assets/images/Alfred_Joshan_Richard_CV.pdf';
 
 export function downloadCVPdf(): void {
   const link = document.createElement('a');
