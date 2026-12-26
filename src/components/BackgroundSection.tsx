@@ -157,10 +157,10 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
         </div>
       </div>
 
-      {/* Two-Column Grid matching exactly Page 1 & Page 2 of the CV */}
+      {/* Two-Column Grid summarizing CV sections */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         
-        {/* ================= LEFT COLUMN: Academic & Skills (From CV Page 1) ================= */}
+        {/* ================= LEFT COLUMN: Academic & Skills ================= */}
         <div className="space-y-8">
           
           {/* 1. Academic Information Card */}
@@ -235,7 +235,7 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
                   Student Skill
                 </h3>
                 <p className="text-xs text-[#71717A]">
-                  Verified competency scores from CV Page 1
+                  Verified competency scores from CV
                 </p>
               </div>
             </div>
@@ -286,10 +286,10 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
 
         </div>
 
-        {/* ================= RIGHT COLUMN: Organization, Volunteers & Certificates (From CV Page 1 & 2) ================= */}
+        {/* ================= RIGHT COLUMN: Organization, Volunteers & Certificates ================= */}
         <div className="space-y-8">
           
-          {/* 3. Organization and Volunteer Works (CV Page 2) */}
+          {/* 3. Organization and Volunteer Works */}
           <div className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div className="flex items-center gap-3 pb-6 border-b border-[#F4F4F5]">
               <div className="p-3 bg-red-50 text-red-600 rounded-xl">
@@ -300,7 +300,7 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
                   Organization and Volunteer Works
                 </h3>
                 <p className="text-xs text-[#71717A]">
-                  Student leadership & volunteer service from CV Page 2
+                  Student leadership & volunteer service from CV
                 </p>
               </div>
             </div>
@@ -342,7 +342,7 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
             </div>
           </div>
 
-          {/* 4. Certificates (CV Page 1) */}
+          {/* 4. Certificates */}
           <div className="bg-white border border-[#E4E4E7] rounded-2xl p-6 sm:p-8 shadow-xs">
             <div className="flex items-center gap-3 pb-6 border-b border-[#F4F4F5]">
               <div className="p-3 bg-amber-50 text-amber-600 rounded-xl">
@@ -353,7 +353,7 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
                   Certificates
                 </h3>
                 <p className="text-xs text-[#71717A]">
-                  Verified credentials from CV Page 1
+                  Verified credentials from CV
                 </p>
               </div>
             </div>
@@ -384,7 +384,7 @@ Contact: alfred.richard@binus.ac.id | +62 882-7402-5001`;
                 Official Document Available
               </span>
               <p className="font-display text-sm font-bold mt-0.5">
-                Download Alfred Joshan Richard's 2-Page CV (PDF)
+                Download Alfred Joshan Richard's CV (PDF)
               </p>
             </div>
             <button

@@ -221,7 +221,7 @@ export const ContactSection: React.FC = () => {
               <Download className="w-5 h-5 text-[#2563EB]" />
               <div>
                 <span className="text-xs font-semibold text-[#18181B] block group-hover:text-[#2563EB] transition-colors">Download CV (PDF)</span>
-                <span className="text-[11px] font-mono text-[#71717A]">Official 2-Page CV</span>
+                <span className="text-[11px] font-mono text-[#71717A]">Official CV</span>
               </div>
             </div>
             <Download className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#2563EB] transition-colors" />
