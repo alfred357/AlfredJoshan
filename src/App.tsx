@@ -18,67 +18,23 @@ import profilePhoto from './assets/images/cvprofile.jpg';
 export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const scrollToContact = () => {
-    const el = document.getElementById('contact');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToProjects = () => {
-    const el = document.getElementById('projects');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  const scrollToBackground = () => {
-    const el = document.getElementById('background');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-[#FBFBFA] text-[#18181B] selection:bg-[#18181B] selection:text-white font-sans">
-      {/* Navigation Top Bar */}
-      <Navbar 
-        onOpenContact={scrollToContact} 
-        profilePhoto={profilePhoto}
-      />
+    <div className="min-h-screen bg-paper text-ink font-sans">
+      <Navbar profilePhoto={profilePhoto} />
 
-      {/* Main Content: Exactly 4 requested sections */}
       <main>
-        {/* 1. About Section */}
-        <AboutSection
-          onExploreProjects={scrollToProjects}
-          onExploreBackground={scrollToBackground}
-          onOpenContact={scrollToContact}
-          profilePhoto={profilePhoto}
-        />
-
-        {/* 2. Project Section */}
-        <ProjectsSection
-          projects={PROJECTS}
-          onSelectProject={(project) => setSelectedProject(project)}
-        />
-
-        {/* 3. Background Section */}
+        <AboutSection profilePhoto={profilePhoto} />
+        <ProjectsSection projects={PROJECTS} onSelectProject={setSelectedProject} />
         <BackgroundSection />
-
-        {/* 4. Contact Section */}
         <ContactSection />
       </main>
 
-      {/* Footer */}
       <Footer />
 
-      {/* Full Project Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
-
     </div>
   );
 }

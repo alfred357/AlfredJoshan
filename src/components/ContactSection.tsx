@@ -1,31 +1,63 @@
 import React, { useState } from 'react';
-import { 
-  Copy, 
-  Check, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Github, 
-  Linkedin, 
-  ArrowUpRight, 
-  FileText,
-  Download
-} from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download } from 'lucide-react';
 import { downloadCVPdf } from '../utils/downloadCV';
+
+interface ContactRow {
+  key: string;
+  label: string;
+  value: string;
+  href: string;
+  actionLabel: string;
+  copyValue?: string;
+  external?: boolean;
+}
+
+const CONTACT_ROWS: ContactRow[] = [
+  {
+    key: 'academic',
+    label: 'BINUS Email',
+    value: 'alfred.richard@binus.ac.id',
+    href: 'mailto:alfred.richard@binus.ac.id',
+    actionLabel: 'Email',
+    copyValue: 'alfred.richard@binus.ac.id'
+  },
+  {
+    key: 'personal',
+    label: 'Personal Email',
+    value: 'joshanrichard230@gmail.com',
+    href: 'mailto:joshanrichard230@gmail.com',
+    actionLabel: 'Email',
+    copyValue: 'joshanrichard230@gmail.com'
+  },
+  {
+    key: 'phone',
+    label: 'Phone / WhatsApp',
+    value: '+62 882-7402-5001',
+    href: 'https://wa.me/6288274025001',
+    actionLabel: 'WhatsApp',
+    copyValue: '+62 882-7402-5001',
+    external: true
+  },
+  {
+    key: 'linkedin',
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/alfred-richard-71a340326',
+    href: 'https://www.linkedin.com/in/alfred-richard-71a340326',
+    actionLabel: 'Profile',
+    external: true
+  },
+  {
+    key: 'github',
+    label: 'GitHub',
+    value: 'github.com/alfred357',
+    href: 'https://github.com/alfred357',
+    actionLabel: 'Repos',
+    external: true
+  }
+];
 
 export const ContactSection: React.FC = () => {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-
-  const contactDetails = {
-    academicEmail: 'alfred.richard@binus.ac.id',
-    personalEmail: 'joshanrichard230@gmail.com',
-    phone: '+62 882-7402-5001',
-    whatsappNumber: '6288274025001',
-    address: 'Griya Madu Permata, Ruby Block No. 17, Alam Sutera, Tangerang, Indonesia',
-    linkedinUrl: 'https://www.linkedin.com/in/alfred-richard-71a340326',
-    githubUrl: 'https://github.com/alfred357',
-    portfolioDocUrl: 'https://docs.google.com/document/d/1343kaFW--BMKV_SdtQ6Hpb2bET9kQBwauodj5qzNAJA/edit?usp=sharing'
-  };
 
   const handleCopy = (text: string, key: string) => {
     navigator.clipboard.writeText(text);
@@ -34,200 +66,80 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 md:py-28 max-w-7xl mx-auto px-6 border-t border-[#E4E4E7]">
-      <div className="max-w-4xl mx-auto">
-        
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-[#71717A] mb-3 tracking-tight">
-            <span>Contact</span>
-            <span aria-hidden="true">/</span>
-            <span>Direct Channels</span>
-            <span aria-hidden="true">/</span>
-            <span className="text-[#18181B] font-medium">Alfred Joshan Richard</span>
-          </div>
-
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#18181B] mb-4 text-balance">
-            Let's Connect.
-          </h2>
-
-          <p className="text-base text-[#52525B] max-w-xl mx-auto leading-relaxed">
-            Interested in software engineering internships, backend API development, or collaborative projects? Reach out through any of the verified channels below.
-          </p>
+    <section id="contact" className="py-16 md:py-24">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6">
+        <div className="pb-5 mb-10 border-b border-border text-xs font-mono text-ink-muted">
+          <span>04 · Contact</span>
         </div>
 
-        {/* Contact Channels Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-          
-          {/* Academic Email Card */}
-          <div className="p-6 bg-white border border-[#E4E4E7] rounded-2xl hover:border-[#18181B] transition-colors flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-[#71717A]">BINUS Academic Email</span>
-                <Mail className="w-4 h-4 text-[#2563EB]" />
-              </div>
-              <a
-                href={`mailto:${contactDetails.academicEmail}`}
-                className="font-mono text-sm sm:text-base font-semibold text-[#18181B] hover:text-[#2563EB] transition-colors block break-all select-all"
-              >
-                {contactDetails.academicEmail}
-              </a>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#F4F4F5] flex items-center justify-between">
-              <a
-                href={`mailto:${contactDetails.academicEmail}`}
-                className="text-xs font-mono text-[#2563EB] hover:underline inline-flex items-center gap-1"
-              >
-                <span>Compose Mail</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(contactDetails.academicEmail, 'academic')}
-                className="px-2.5 py-1 text-xs font-mono text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] rounded hover:bg-[#F4F4F5] transition-colors inline-flex items-center gap-1"
-              >
-                {copiedKey === 'academic' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                <span>{copiedKey === 'academic' ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-ink mb-4 text-balance">
+              Open for software engineering internships and backend work.
+            </h2>
+
+            <p className="text-sm sm:text-base text-ink-secondary leading-relaxed mb-6">
+              Based at BINUS University Alam Sutera (Tangerang, Indonesia). Reach out by email or WhatsApp for internship roles, API work, or student collaborations.
+            </p>
+
+            <button
+              type="button"
+              onClick={downloadCVPdf}
+              className="px-4 py-2.5 text-sm font-semibold text-surface bg-accent hover:bg-accent-hover rounded-sm transition-colors inline-flex items-center gap-2 cursor-pointer"
+            >
+              <Download className="w-4 h-4" aria-hidden="true" />
+              <span>Download Official CV (PDF)</span>
+            </button>
           </div>
 
-          {/* Personal Email Card */}
-          <div className="p-6 bg-white border border-[#E4E4E7] rounded-2xl hover:border-[#18181B] transition-colors flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-[#71717A]">Personal Email</span>
-                <Mail className="w-4 h-4 text-[#18181B]" />
-              </div>
-              <a
-                href={`mailto:${contactDetails.personalEmail}`}
-                className="font-mono text-sm sm:text-base font-semibold text-[#18181B] hover:text-[#2563EB] transition-colors block break-all select-all"
+          <div className="lg:col-span-7 border-t border-border-strong divide-y divide-border bg-surface border-x border-b rounded-sm">
+            {CONTACT_ROWS.map((row) => (
+              <div
+                key={row.key}
+                className="px-4 sm:px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
-                {contactDetails.personalEmail}
-              </a>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#F4F4F5] flex items-center justify-between">
-              <a
-                href={`mailto:${contactDetails.personalEmail}`}
-                className="text-xs font-mono text-[#2563EB] hover:underline inline-flex items-center gap-1"
-              >
-                <span>Compose Mail</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(contactDetails.personalEmail, 'personal')}
-                className="px-2.5 py-1 text-xs font-mono text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] rounded hover:bg-[#F4F4F5] transition-colors inline-flex items-center gap-1"
-              >
-                {copiedKey === 'personal' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                <span>{copiedKey === 'personal' ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-          </div>
+                <div className="min-w-0">
+                  <p className="font-mono text-xs text-ink-muted">{row.label}</p>
+                  <a
+                    href={row.href}
+                    target={row.external ? '_blank' : undefined}
+                    rel={row.external ? 'noreferrer' : undefined}
+                    className="font-mono text-sm font-medium text-ink hover:text-accent transition-colors break-all inline-block mt-0.5"
+                  >
+                    {row.value}
+                  </a>
+                </div>
 
-          {/* Phone & WhatsApp Card */}
-          <div className="p-6 bg-white border border-[#E4E4E7] rounded-2xl hover:border-[#10B981] transition-colors flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-[#71717A]">Phone & WhatsApp</span>
-                <Phone className="w-4 h-4 text-[#10B981]" />
-              </div>
-              <p className="font-mono text-sm sm:text-base font-semibold text-[#18181B] select-all">
-                {contactDetails.phone}
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#F4F4F5] flex items-center justify-between">
-              <a
-                href={`https://wa.me/${contactDetails.whatsappNumber}`}
-                target="_blank"
-                rel="noreferrer"
-                className="text-xs font-mono text-[#10B981] hover:underline inline-flex items-center gap-1 font-medium"
-              >
-                <span>Open WhatsApp Chat</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
-              <button
-                type="button"
-                onClick={() => handleCopy(contactDetails.phone, 'phone')}
-                className="px-2.5 py-1 text-xs font-mono text-[#52525B] hover:text-[#18181B] border border-[#E4E4E7] rounded hover:bg-[#F4F4F5] transition-colors inline-flex items-center gap-1"
-              >
-                {copiedKey === 'phone' ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
-                <span>{copiedKey === 'phone' ? 'Copied' : 'Copy'}</span>
-              </button>
-            </div>
-          </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {row.copyValue && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(row.copyValue!, row.key)}
+                      className="px-2.5 py-1.5 text-xs font-mono text-ink-secondary hover:text-ink border border-border hover:border-border-strong rounded-sm transition-colors inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      {copiedKey === row.key ? (
+                        <Check className="w-3.5 h-3.5 text-status-ok" aria-hidden="true" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+                      )}
+                      <span>{copiedKey === row.key ? 'Copied' : 'Copy'}</span>
+                    </button>
+                  )}
 
-          {/* Location & Academic Base */}
-          <div className="p-6 bg-white border border-[#E4E4E7] rounded-2xl flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-mono text-[#71717A]">Location & Campus</span>
-                <MapPin className="w-4 h-4 text-[#71717A]" />
+                  <a
+                    href={row.href}
+                    target={row.external ? '_blank' : undefined}
+                    rel={row.external ? 'noreferrer' : undefined}
+                    className="px-2.5 py-1.5 text-xs font-mono font-medium text-accent hover:text-accent-hover border border-border hover:border-accent rounded-sm transition-colors inline-flex items-center gap-1"
+                  >
+                    <span>{row.actionLabel}</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                </div>
               </div>
-              <p className="font-medium text-sm text-[#18181B] leading-snug">
-                BINUS University @Alam Sutera
-              </p>
-              <p className="text-xs text-[#71717A] mt-1 font-mono">
-                Tangerang, Banten, Indonesia
-              </p>
-            </div>
-            <div className="pt-4 mt-4 border-t border-[#F4F4F5] text-xs font-mono text-[#71717A]">
-              <span>Binusian 2028 · Computer Science</span>
-            </div>
+            ))}
           </div>
-
         </div>
-
-        {/* External Verified Profiles Banner */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <a
-            href={contactDetails.linkedinUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="p-4 bg-white border border-[#E4E4E7] rounded-xl hover:border-[#2563EB] transition-colors flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3">
-              <Linkedin className="w-5 h-5 text-[#2563EB]" />
-              <div>
-                <span className="text-xs font-semibold text-[#18181B] block">LinkedIn</span>
-                <span className="text-[11px] font-mono text-[#71717A]">/in/alfred-richard</span>
-              </div>
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#2563EB] transition-colors" />
-          </a>
-
-          <a
-            href={contactDetails.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="p-4 bg-white border border-[#E4E4E7] rounded-xl hover:border-[#18181B] transition-colors flex items-center justify-between group"
-          >
-            <div className="flex items-center gap-3">
-              <Github className="w-5 h-5 text-[#18181B]" />
-              <div>
-                <span className="text-xs font-semibold text-[#18181B] block">GitHub</span>
-                <span className="text-[11px] font-mono text-[#71717A]">github.com/alfred357</span>
-              </div>
-            </div>
-            <ArrowUpRight className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#18181B] transition-colors" />
-          </a>
-
-          <button
-            onClick={downloadCVPdf}
-            className="p-4 bg-white border border-[#E4E4E7] rounded-xl hover:border-[#2563EB] hover:shadow-xs transition-colors flex items-center justify-between group text-left cursor-pointer"
-            title="Download & View Alfred Joshan Richard's Curriculum Vitae"
-          >
-            <div className="flex items-center gap-3">
-              <Download className="w-5 h-5 text-[#2563EB]" />
-              <div>
-                <span className="text-xs font-semibold text-[#18181B] block group-hover:text-[#2563EB] transition-colors">Download CV (PDF)</span>
-                <span className="text-[11px] font-mono text-[#71717A]">Official CV</span>
-              </div>
-            </div>
-            <Download className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#2563EB] transition-colors" />
-          </button>
-        </div>
-
       </div>
     </section>
   );

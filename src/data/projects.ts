@@ -5,146 +5,122 @@ import kelapaWebCover from '../assets/images/Screenshot 2026-10-14 110120.png';
 
 export const PROJECTS: Project[] = [
   {
-    id: 'honkai-star-retail-backend',
-    title: 'Honkai Star Retail Backend',
-    subtitle: 'High-concurrency e-commerce retail engine, inventory ledger & REST API',
-    category: 'Backend & APIs',
+    id: 'daytourity',
+    index: '01',
+    title: 'Daytourity',
+    subtitle: 'Local tour-guide marketplace with 4-layer architecture, dynamic pricing, and live WebSocket itinerary negotiation.',
+    category: 'Mobile & Full-Stack',
     year: '2026',
-    role: 'Backend Architect & API Engineer',
-    context: 'Collaborative Project with Francesco Chris Nugraha',
-    summary: 'A robust transactional retail backend service engineered to handle gaming merchandise inventory, order fulfillment pipelines, and secure user checkout with strict ACID guarantees.',
-    problemStatement: 'High-demand merchandise drops cause race conditions during simultaneous cart checkout, risking inventory overselling and inconsistent order states under burst traffic.',
-    solutionOverview: 'Architected database row-level locking, idempotent payment webhook verification, JWT-based role authorization, and structured relational schemas for atomic order processing.',
-    metrics: [
-      { label: 'API Response Time', value: '<24ms' },
-      { label: 'Checkout Concurrency', value: '100% ACID' },
-      { label: 'Relational Entities', value: '14 Models' },
-      { label: 'Codebase', value: 'GitHub Open' }
+    role: 'Full-Stack & Mobile Developer',
+    context: 'Mobile Marketplace Application',
+    problemStatement: 'Travelers booking local guides juggle disconnected chat apps, static listings, and unclear tour pricing before agreeing on a final day itinerary.',
+    solutionOverview: 'Built a Flutter mobile client backed by a four-layer NestJS service (Presentation, Service, Repository, Database) on Supabase PostgreSQL with Prisma ORM and real-time WebSocket negotiation.',
+    facts: [
+      { label: 'Architecture', value: '4-Layer Backend' },
+      { label: 'Realtime', value: 'WebSocket Chat' },
+      { label: 'Database', value: 'PostgreSQL / Prisma' },
+      { label: 'Auth', value: 'Multi-Role' }
     ],
-    coverImage: honkaiStarRetailCover,
-    tags: ['Backend', 'REST API', 'Database Schema', 'Authentication', 'E-Commerce', 'Microservices'],
-    githubUrl: 'https://github.com/alfred357/Honkai_Star_Retail',
-    gitStatus: 'Repository active on GitHub',
-    designTokens: [
-      { name: '--retail-primary', value: '#1E1B4B', description: 'Astral deep navy background', previewType: 'color' },
-      { name: '--accent-cosmic', value: '#6366F1', description: 'Electric stellar accent hue', previewType: 'color' },
-      { name: '--status-success', value: '#10B981', description: 'Transaction verified signal', previewType: 'color' },
-      { name: '--font-api', value: 'JetBrains Mono, 400', description: 'JSON payload & endpoint format', previewType: 'font' },
-      { name: '--max-burst-rate', value: '120 req/min', description: 'Rate-limiting window', previewType: 'spacing' }
-    ],
+    coverImage: daytourityCover,
+    coverAlt: 'Daytourity sign-in screen over a coastal rock landscape with email and password inputs',
+    stack: ['Flutter', 'NestJS', 'TypeScript', 'PostgreSQL', 'Supabase', 'Prisma ORM', 'WebSocket'],
+    githubUrl: 'https://github.com/alfred357/Daytourity',
     sections: [
       {
-        title: '01. Relational Modeling & Transaction Isolation',
-        content: 'Constructed normalized relational entities connecting Users, Products, Categories, Inventory Buckets, Orders, and Payment Transactions. Implemented database transactions to guarantee that product quantities decrement atomically upon order verification.',
+        title: '01. Four-Layer Service Architecture',
+        content: 'Separated responsibilities across Presentation, Service, Repository, and Database layers in NestJS so pricing rules, booking transitions, and data access stay isolated and testable.',
         keyPoints: [
-          'Enforced atomic transaction boundaries to prevent double-spending',
-          'Indexed foreign keys and frequently queried fields for sub-30ms reads',
-          'Designed modular controllers following clean service-repository architectural patterns'
+          'Multi-role authentication separating traveler and local-guide workflows',
+          'Relational schema managed with Prisma ORM on Supabase PostgreSQL',
+          'Dynamic tour search and pricing calculation encapsulated in the service layer'
         ]
       },
       {
-        title: '02. Security, Authentication & Role Access',
-        content: 'Secured all client endpoints using cryptographic JWT tokens and bcrypt password hashing. Implemented role-based access control (RBAC) separating administrative stock management from customer purchasing flows.',
+        title: '02. Live Booking & Itinerary Negotiation',
+        content: 'Connected travelers and guides through WebSocket channels so itinerary proposals and booking revisions update in real time inside the conversation.',
         keyPoints: [
-          'Secure authorization middleware guarding administrative store operations',
-          'Rigorous input sanitization and payload schema validation',
-          'Detailed request logging and centralized error handling middleware'
+          'Chat-based booking negotiation without leaving the tour context',
+          'Real-time itinerary proposal updates synced between traveler and guide'
         ]
       }
     ]
   },
   {
-    id: 'daytourity',
-    title: 'Daytourity',
-    subtitle: 'Personalized day tour discovery, curated itinerary planner & travel booking app',
-    category: 'Web & Mobile Apps',
+    id: 'honkai-star-retail-backend',
+    index: '02',
+    title: 'Honkai Star Retail',
+    subtitle: 'High-concurrency retail e-commerce engine with an inventory ledger and transactional REST API.',
+    category: 'Backend & APIs',
     year: '2026',
-    role: 'Lead Full-Stack Developer & UI/UX Designer',
-    context: 'Independent Engineering & Product Venture',
-    summary: 'A responsive travel platform empowering travelers to discover, customize, and schedule local day tours with interactive maps, transparent pricing, and instant itinerary generation.',
-    problemStatement: 'Travelers visiting new cities waste hours sifting through fragmented blog posts and clunky booking portals with outdated schedules and hidden booking fees.',
-    solutionOverview: 'Crafted an intuitive, card-based discovery UI paired with dynamic schedule filtering, visual route maps, and a streamlined 3-step checkout flow optimized for mobile browsers.',
-    metrics: [
-      { label: 'Mobile Load Time', value: '0.8s' },
-      { label: 'Booking Flow', value: '3 Steps' },
-      { label: 'Accessibility Score', value: '98/100' },
-      { label: 'Git Repository', value: 'alfred357' }
+    role: 'Backend & API Engineer',
+    context: 'Collaborative Project with Francesco Chris Nugraha',
+    problemStatement: 'Simultaneous checkouts during limited merchandise drops can oversell stock and leave orders and inventory out of sync.',
+    solutionOverview: 'Engineered a concurrent retail backend combining an explicit inventory ledger for stock movements with REST endpoints for checkout and order processing.',
+    facts: [
+      { label: 'Core Stack', value: 'Dart & JavaScript' },
+      { label: 'Stock Model', value: 'Inventory Ledger' },
+      { label: 'Interface', value: 'REST API' },
+      { label: 'Scope', value: 'Team Project' }
     ],
-    coverImage: daytourityCover,
-    tags: ['Full-Stack', 'UI/UX Design', 'Travel Tech', 'Mobile-First', 'Itinerary Planner'],
-    githubUrl: 'https://github.com/alfred357/Daytourity',
-    gitStatus: 'Repository active on GitHub',
-    designTokens: [
-      { name: '--travel-sun', value: '#F59E0B', description: 'Warm golden expedition accent', previewType: 'color' },
-      { name: '--ocean-teal', value: '#0D9488', description: 'Scenic destination highlight', previewType: 'color' },
-      { name: '--canvas-sand', value: '#FBFBFA', description: 'Clean daylight neutral ground', previewType: 'color' },
-      { name: '--font-editorial', value: 'Syne, Bold', description: 'Destination headline typeface', previewType: 'font' },
-      { name: '--card-radius', value: '16px smooth', description: 'Curated card corner geometry', previewType: 'spacing' }
-    ],
+    coverImage: honkaiStarRetailCover,
+    coverAlt: 'Honkai Star Retail Astral Network login interface with email, password, and Warp login button',
+    stack: ['Dart', 'JavaScript', 'REST API', 'Inventory Ledger', 'Auth'],
+    githubUrl: 'https://github.com/alfred357/Honkai_Star_Retail',
     sections: [
       {
-        title: '01. User-Centric Itinerary Exploration',
-        content: 'Engineered an exploratory travel dashboard allowing users to filter day tours by duration, difficulty, budget, and travel style. Each tour package displays route stops, inclusions, and transparent guest capacity.',
+        title: '01. Inventory Ledger & Transaction Flow',
+        content: 'Tracked stock changes through a dedicated inventory ledger so every checkout, restock, and cancellation leaves an auditable record rather than mutating counters blindly.',
         keyPoints: [
-          'Visual timeline interface detailing hourly departure and stop activities',
-          'Responsive mobile-first layout prioritizing thumb-zone navigation',
-          'Real-time date picker and seat availability calculation'
+          'Structured order and stock transitions to guard against overselling under concurrent requests',
+          'REST API endpoints separating catalog browsing, cart transactions, and stock administration'
         ]
       },
       {
-        title: '02. Frictionless Booking Experience',
-        content: 'Eliminated multi-page redirect loops by engineering an inline reservation drawer that keeps travelers anchored in their destination context while confirming booking details.',
+        title: '02. Authentication & Access Control',
+        content: 'Implemented authenticated session flows separating customer purchasing endpoints from inventory management operations.',
         keyPoints: [
-          'Lightweight state management ensuring zero form data loss',
-          'Instant booking confirmation receipt generation'
+          'Role-aware route protection for store management actions',
+          'Payload validation and centralized error responses across transaction routes'
         ]
       }
     ]
   },
   {
     id: 'kelapaweb',
-    title: 'Kelapaweb',
-    subtitle: 'Sustainable agro-industry digital marketplace & supply chain web platform',
-    category: 'Full-Stack Platforms',
+    index: '03',
+    title: 'KelapaWeb (Palm AI)',
+    subtitle: 'Oil palm fruit ripeness classifier powered by a TensorFlow/Keras CNN model in a Streamlit web app.',
+    category: 'Machine Learning',
     year: '2025',
-    role: 'Lead Full-Stack Web Engineer & Typographer',
-    context: 'Enterprise Agriculture Web Venture',
-    summary: 'A web platform connecting sustainable coconut derivative producers with domestic and international commercial buyers, showcasing product transparency and origin verification.',
-    problemStatement: 'Smallholder agricultural producers face barriers reaching premium commercial buyers due to fragmented marketing and lack of verifiable product quality specifications online.',
-    solutionOverview: 'Built a bilingual, modern web portal with Swiss-inspired typography, interactive product specification sheets, and a direct inquiry conduit for bulk B2B procurement.',
-    metrics: [
-      { label: 'Core Web Vitals', value: '100% Green' },
-      { label: 'Interactive Specs', value: '8 Products' },
-      { label: 'Mobile Responsive', value: '100%' },
-      { label: 'Git Repository', value: 'joshanrichard230' }
+    role: 'ML & Web App Developer',
+    context: 'Computer Vision Classification Tool',
+    problemStatement: 'Manual visual grading of oil palm fruit bunches in the field is inconsistent across workers and slows down harvest sorting.',
+    solutionOverview: 'Built a Streamlit web interface that accepts fruit photos and runs a trained Keras convolutional neural network (CNN) to classify ripeness from color and skin texture.',
+    facts: [
+      { label: 'Model', value: 'TensorFlow / Keras CNN' },
+      { label: 'Interface', value: 'Streamlit Web App' },
+      { label: 'Classes', value: 'Unripe / Ripe / Overripe' },
+      { label: 'Language', value: 'Python' }
     ],
     coverImage: kelapaWebCover,
-    tags: ['Web Platform', 'Full-Stack', 'E-Commerce', 'B2B Procurement', 'Agro-Tech', 'Swiss Design'],
+    coverAlt: 'Palm AI Streamlit application showing usage guide and CNN ripeness detection overview',
+    stack: ['Python', 'Streamlit', 'TensorFlow', 'Keras', 'CNN'],
     githubUrl: 'https://github.com/joshanrichard230-pixel/Kelapaweb',
-    gitStatus: 'Repository active on GitHub',
-    designTokens: [
-      { name: '--kelapa-emerald', value: '#064E3B', description: 'Deep palm canopy green', previewType: 'color' },
-      { name: '--copra-gold', value: '#D97706', description: 'Natural organic fiber tone', previewType: 'color' },
-      { name: '--pure-milk', value: '#FAFAF9', description: 'Clean tactile card surface', previewType: 'color' },
-      { name: '--font-heritage', value: 'Instrument Serif, Italic', description: 'Artisanal agricultural display', previewType: 'font' },
-      { name: '--grid-col', value: '12-column baseline', description: 'Balanced Swiss layout grid', previewType: 'spacing' }
-    ],
     sections: [
       {
-        title: '01. Digital Showcase for Agricultural Sustainability',
-        content: 'Designed high-fidelity product cards for coconut derivatives (crude oil, briquettes, desiccated flour, virgin coconut oil), featuring moisture percentage, carbon content, and export packaging specifications.',
+        title: '01. Image Classification Pipeline',
+        content: 'Trained and integrated a Keras convolutional neural network to inspect color and surface texture patterns from close-up oil palm bunch photographs.',
         keyPoints: [
-          'Tabular technical specification sheets for commercial import standards',
-          'High-contrast typography ensuring effortless legibility in desktop and mobile viewports',
-          'Direct procurement inquiry flow routed straight to supplier sales leads'
+          'Classifies uploaded images into ripeness stages automatically in seconds',
+          'Provides clear photo-framing guidance inside the UI to keep prediction quality reliable'
         ]
       },
       {
-        title: '02. Modern Performance & Accessibility',
-        content: 'Engineered with clean semantic HTML5, zero unnecessary JavaScript bloat, and optimized WebP visual assets, achieving top scores across Google Lighthouse performance benchmarks.',
+        title: '02. Field-Ready Streamlit Interface',
+        content: 'Wrapped model inference in a two-view Streamlit layout (usage guide and upload-to-detect mode) so non-technical users can test fruit images directly in a browser.',
         keyPoints: [
-          'Sub-second first contentful paint (FCP) on 4G cellular connections',
-          'Strict WCAG AA contrast compliance across all environmental surface colors'
+          'Simple Browse Files workflow with immediate classification output',
+          'Live system status indicator and Bahasa Indonesia operator guidance'
         ]
       }
     ]
